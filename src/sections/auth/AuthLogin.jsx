@@ -56,6 +56,7 @@ export default function AuthLogin({ isDemo = false }) {
             .test('no-leading-trailing-whitespace', 'Password cannot start or end with spaces', (value) => value === value.trim())
             .max(10, 'Password must be less than 10 characters')
         })}
+
       >
         {({ errors, handleBlur, handleChange, touched, values }) => (
           <form noValidate>
@@ -117,7 +118,7 @@ export default function AuthLogin({ isDemo = false }) {
               </Grid>
               <Grid sx={{ mt: -1 }} size={12}>
                 <Stack direction="row" sx={{ gap: 2, alignItems: 'baseline', justifyContent: 'space-between' }}>
-                  <FormControlLabel
+                  {/*<FormControlLabel
                     control={
                       <Checkbox
                         checked={checked}
@@ -128,7 +129,7 @@ export default function AuthLogin({ isDemo = false }) {
                       />
                     }
                     label={<Typography variant="h6">Keep me sign in</Typography>}
-                  />
+                  />*/}
                   <Link variant="h6" component={RouterLink} to="#" color="text.primary">
                     Forgot Password?
                   </Link>
@@ -136,9 +137,12 @@ export default function AuthLogin({ isDemo = false }) {
               </Grid>
               <Grid size={12}>
                 <AnimateButton>
-                  <Button fullWidth size="large" variant="contained" color="primary">
-                    Login
-                  </Button>
+                  <Link variant="h6" component={RouterLink} to="/dashboard/overview" color="text.primary">
+                    <Button fullWidth size="large" variant="contained" color="primary">
+
+                      Login
+                    </Button>
+                  </Link>
                 </AnimateButton>
               </Grid>
             </Grid>

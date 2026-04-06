@@ -19,7 +19,9 @@ import Box from '@mui/material/Box';
 
 // project imports
 import MainCard from 'components/MainCard';
-import AnalyticEcommerce from 'components/cards/statistics/AnalyticEcommerce';
+//import AnalyticEcommerce from 'components/cards/statistics/AnalyticEcommerce';
+import PedidoActivo from '../../components/cards/statistics/PedidoActivo';
+import PedidoTerminado from '../../components/cards/statistics/PedidoTerminado';
 import MonthlyBarChart from 'sections/dashboard/default/MonthlyBarChart';
 import ReportAreaChart from 'sections/dashboard/default/ReportAreaChart';
 import UniqueVisitorCard from 'sections/dashboard/default/UniqueVisitorCard';
@@ -78,21 +80,38 @@ export default function DashboardDefault() {
     <Grid container rowSpacing={4.5} columnSpacing={2.75}>
       {/* row 1 */}
       <Grid sx={{ mb: -2.25 }} size={12}>
-        <Typography variant="h5">Dashboard</Typography>
+        <Typography variant="h5">Pedidos Activos</Typography>
       </Grid>
       <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-        <AnalyticEcommerce title="Total Page Views" count="4,42,236" percentage={59.3} extra="35,000" />
+        <PedidoActivo color='info' title={`id Pedido: ${12190}`} count="34.000$" extra="3" status={'1'} />
       </Grid>
       <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-        <AnalyticEcommerce title="Total Users" count="78,250" percentage={70.5} extra="8,900" />
+        <PedidoActivo color='success' title={`id Pedido: ${12191}`} count="58.100$" extra="2" status={'2'} />
       </Grid>
       <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-        <AnalyticEcommerce title="Total Order" count="18,800" percentage={27.4} isLoss color="warning" extra="1,943" />
+        <PedidoActivo color='success' title={`id Pedido: ${12192}`} count="9.000$" extra="1" status={'2'} />
       </Grid>
       <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-        <AnalyticEcommerce title="Total Sales" count="35,078" percentage={27.4} isLoss color="warning" extra="20,395" />
+        <PedidoActivo color='success' title={`id Pedido: ${12193}`} count="100.000$" extra="6" status={'2'} />
       </Grid>
+
       <Grid sx={{ display: { sm: 'none', md: 'block', lg: 'none' } }} size={{ md: 8 }} />
+
+    {/*Pedidos Terminados*/}
+    
+    <Grid sx={{ mb: -2.25 }} size={12}>
+        <Typography variant="h5">Pedidos Terminados</Typography>
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <PedidoTerminado title={`id Pedido: ${12194}`} count="13,000 COP" transaction_status='Approved' />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <PedidoTerminado title={`id Pedido: ${12195}`} count="78,250 COP" transaction_status='Approved'/>
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+        <PedidoTerminado title={`id Pedido: ${12196}`} count="18,800 COP" transaction_status='Rejected'/>
+      </Grid>
+
       {/* row 2 */}
       <Grid size={{ xs: 12, md: 7, lg: 8 }}>
         <UniqueVisitorCard />
@@ -120,7 +139,7 @@ export default function DashboardDefault() {
       <Grid size={{ xs: 12, md: 7, lg: 8 }}>
         <Grid container sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
           <Grid>
-            <Typography variant="h5">Recent Orders</Typography>
+            <Typography variant="h5">Ordenes Recientes</Typography>
           </Grid>
           <Grid>
             <IconButton onClick={handleOrderMenuClick}>

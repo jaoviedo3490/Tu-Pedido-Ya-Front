@@ -9,6 +9,9 @@ const icons = {
 
 // ==============================|| MENU ITEMS - EXTRA PAGES ||============================== //
 
+
+
+
 const pages = {
   id: 'authentication',
   title: 'Authentication',
@@ -32,5 +35,6 @@ const pages = {
     }
   ]
 };
+
 
 export default pages;

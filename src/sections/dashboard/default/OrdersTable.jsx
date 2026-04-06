@@ -17,21 +17,21 @@ import { NumericFormat } from 'react-number-format';
 // project imports
 import Dot from 'components/@extended/Dot';
 
-function createData(tracking_no, name, fat, carbs, protein) {
-  return { tracking_no, name, fat, carbs, protein };
+function createData(id_orden, name, carbs, protein) {
+  return { id_orden, name, carbs, protein };
 }
 
 const rows = [
-  createData(84564564, 'Camera Lens', 40, 2, 40570),
-  createData(98764564, 'Laptop', 300, 0, 180139),
-  createData(98756325, 'Mobile', 355, 1, 90989),
-  createData(98652366, 'Handset', 50, 1, 10239),
-  createData(13286564, 'Computer Accessories', 100, 1, 83348),
-  createData(86739658, 'TV', 99, 0, 410780),
-  createData(13256498, 'Keyboard', 125, 2, 70999),
-  createData(98753263, 'Mouse', 89, 2, 10570),
-  createData(98753275, 'Desktop', 185, 1, 98063),
-  createData(98753291, 'Chair', 100, 0, 14001)
+  createData(84564564, '2', 0, 40570),
+  createData(98764564, '1',  0, 180139),
+  createData(98756325, '3',  0, 90989),
+  createData(98652366, '5',  2, 10239),
+  createData(13286564, '6', 0, 83348),
+  createData(86739658, '2', 1, 410780),
+  createData(13256498, '5', 1, 70999),
+  createData(98753263, '7', 1, 10570),
+  createData(98753275, '9', 1, 98063),
+  createData(98753291, '1',  1, 14001)
 ];
 
 function descendingComparator(a, b, orderBy) {
@@ -62,35 +62,28 @@ function stableSort(array, comparator) {
 
 const headCells = [
   {
-    id: 'tracking_no',
+    id: 'id_orden',
     align: 'left',
     disablePadding: false,
-    label: 'Tracking No.'
+    label: 'ID'
   },
   {
     id: 'name',
     align: 'left',
     disablePadding: true,
-    label: 'Product Name'
-  },
-  {
-    id: 'fat',
-    align: 'right',
-    disablePadding: false,
-    label: 'Total Order'
+    label: 'Mesa No.'
   },
   {
     id: 'carbs',
     align: 'left',
     disablePadding: false,
-
-    label: 'Status'
+    label: 'Estado Pago'
   },
   {
     id: 'protein',
     align: 'right',
     disablePadding: false,
-    label: 'Total Amount'
+    label: 'Valor Total'
   }
 ];
 
@@ -105,7 +98,7 @@ function OrderTableHead({ order, orderBy }) {
             key={headCell.id}
             align={headCell.align}
             padding={headCell.disablePadding ? 'none' : 'normal'}
-            sortDirection={orderBy === headCell.id ? order : false}
+            sortDirection={orderBy === headCell.id ? order : true}
           >
             {headCell.label}
           </TableCell>
@@ -122,15 +115,15 @@ function OrderStatus({ status }) {
   switch (status) {
     case 0:
       color = 'warning';
-      title = 'Pending';
+      title = 'En Progreso';
       break;
     case 1:
       color = 'success';
-      title = 'Approved';
+      title = 'Desembolsado';
       break;
     case 2:
       color = 'error';
-      title = 'Rejected';
+      title = 'Cancelado';
       break;
     default:
       color = 'primary';
@@ -149,7 +142,7 @@ function OrderStatus({ status }) {
 
 export default function OrderTable() {
   const order = 'asc';
-  const orderBy = 'tracking_no';
+  const orderBy = 'carbs';
 
   return (
     <Box>
@@ -175,13 +168,12 @@ export default function OrderTable() {
                   role="checkbox"
                   sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                   tabIndex={-1}
-                  key={row.tracking_no}
+                  key={row.id_orden}
                 >
                   <TableCell component="th" id={labelId} scope="row">
-                    <Link color="secondary">{row.tracking_no}</Link>
+                    <Link color="secondary">{row.id_orden}</Link>
                   </TableCell>
                   <TableCell>{row.name}</TableCell>
-                  <TableCell align="right">{row.fat}</TableCell>
                   <TableCell>
                     <OrderStatus status={row.carbs} />
                   </TableCell>

@@ -18,7 +18,7 @@ const support = {
       id: 'sample-page',
       title: 'Sample Page',
       type: 'item',
-      url: '/sample-page',
+      url: '/dashboard/sample-page',
       icon: icons.ChromeOutlined
     },
     {

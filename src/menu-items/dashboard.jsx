@@ -15,9 +15,9 @@ const dashboard = {
   children: [
     {
       id: 'dashboard',
-      title: 'Dashboard',
+      title: 'Pedidos',
       type: 'item',
-      url: '/dashboard/default',
+      url: '/dashboard/overview',
       icon: icons.DashboardOutlined,
       breadcrumbs: false
     }
